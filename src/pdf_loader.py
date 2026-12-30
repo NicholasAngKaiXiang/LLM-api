@@ -1,0 +1,18 @@
+#This file is to read the pdf and then extract the lines
+
+from pypdf import PdfReader
+
+def extract_text_from_pdf(uploaded_file):
+    reader = PdfReader(uploaded_file)
+    pages = []
+
+    for page_number, page in enumerate(reader.pages, start=1):
+        text = page.extract_text()
+
+        if text:
+            pages.append({
+                "page": page_number,
+                "text": text
+            })
+
+    return pages
